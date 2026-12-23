@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>威软科技 · VPS 补货 / 优惠聚合</title>
+<meta name="description" content="DMIT、搬瓦工、Vmiss、绿云、VMRack、HostDare 等热门 VPS 补货状态与优惠聚合。库存为公开页面观测快照，下单前以官网为准。">
+<meta name="theme-color" content="#070b10">
+<link rel="alternate" type="application/rss+xml" title="威软科技 VPS 补货" href="feed.xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand">WEIRUAN · 威软科技</div>
+    <h1>VPS 补货 / 优惠聚合</h1>
+    <p class="sub">聚合 DMIT、搬瓦工、Vmiss、绿云、VMRack、HostDare 六家热门商家的公开库存状态：谁在售、谁售罄、谁还没上架，一眼看清。</p>
+    <div class="prompt"><b>$</b> restock --watch dmit,bandwagon,vmiss,greencloud,vmrack,hostdare<br>
+    <b>&gt;</b> 数据更新：<span id="updated">加载中…</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats" aria-label="库存统计"></div>
+
+  <div class="toolbar" role="search">
+    <div class="row">
+      <label class="sr" for="q">搜索套餐</label>
+      <input type="search" id="q" placeholder="搜索：商家 / 套餐 / 线路 / 机房，如 CN2、洛杉矶、CSSD2" autocomplete="off">
+      <label class="sr" for="status">按状态筛选</label>
+      <select id="status">
+        <option value="all">全部状态</option>
+        <option value="in_stock">在售</option>
+        <option value="out_of_stock">售罄</option>
+        <option value="not_listed">未上架</option>
+        <option value="unverified">未核实</option>
+      </select>
+      <label class="sr" for="sort">排序</label>
+      <select id="sort">
+        <option value="status">排序：状态优先</option>
+        <option value="price_asc">月均价 低→高</option>
+        <option value="price_desc">月均价 高→低</option>
+        <option value="checked">最近核查</option>
+      </select>
+    </div>
+    <div class="row">
+      <div class="row" id="vendor-chips" aria-label="按商家筛选"></div>
+    </div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="only-stock"> 只看在售</label>
+      <button type="button" class="chip" id="reset">清除筛选</button>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid" aria-live="polite"></div>
+
+  <section class="block" id="events-section">
+    <h2>近期补货记录</h2>
+    <p class="lead">只有从「售罄 / 未上架」转为「在售」才记为补货；长期在售的套餐不重复刷屏。</p>
+    <div id="events"></div>
+  </section>
+
+  <section class="block" id="subscribe">
+    <h2>订阅补货提醒</h2>
+    <p class="lead">三种方式任选其一。以下为占位地址，正式部署后替换为公开订阅链接。</p>
+    <div class="subs" id="subs"></div>
+  </section>
+
+  <section class="block">
+    <h2>状态说明</h2>
+    <p class="lead">
+      <span class="badge b-in_stock">在售</span> 官网订购页可购买；
+      <span class="badge b-out_of_stock">售罄</span> 官网明确显示无货；
+      <span class="badge b-not_listed">未上架</span> 订购列表里没有这个套餐；
+      <span class="badge b-unverified">未核实</span> 观测时页面未能打开确认，不代表有货，请自行去官网确认。
+    </p>
+  </section>
+
+  <footer>
+    <p id="disclaimer"></p>
+    <p>© 威软科技 · 本页为静态聚合，数据文件 <a href="data.json">data.json</a> · <a href="feed.xml">RSS</a></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
